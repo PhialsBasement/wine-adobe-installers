@@ -11,6 +11,23 @@ Wine is free software, released under the GNU LGPL; see the file
 LICENSE for the details.
 
 
+## PREBUILT LINUX BINARIES
+
+The Releases page publishes ready-to-run Linux builds of this fork
+(Wine 11.10 and Proton 10.0 with the Adobe installer patches). Note that
+these binaries declare a minimum CPU requirement: `readelf -n bin/wine`
+shows "x86 ISA needed: x86-64-baseline, x86-64-v2, x86-64-v3", so glibc
+refuses to load them on CPUs below the x86-64-v3 level (AVX2 class),
+printing:
+
+    CPU ISA level is lower than required
+
+This error from issue #18 (Core i7-3770, an Ivy Bridge CPU which predates
+AVX2) is the loader rejecting that requirement, not a broken setup. If
+your CPU lacks AVX2, build from source instead - the recipe published in
+the release notes (`./configure --enable-archs=i386,x86_64 && make`)
+produces binaries without that ISA requirement.
+
 ## QUICK START
 
 From the top-level directory of the Wine source (which contains this file),
